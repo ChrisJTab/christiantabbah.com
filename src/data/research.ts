@@ -40,8 +40,8 @@ export const research = {
     'The stager admits each batch’s records onto the GPU and writes back what changed; the CPU store is never more than two batches behind.',
 
   problem: [
-    'Epic, the engine EGAD extends, plans concurrency control for a whole batch of transactions up front and then executes the batch deterministically on the GPU. It is very fast, and it has one hard limit: every record has to live in device memory. A 32 GB card caps the database at 32 GB.',
-    'CPU memory is bigger and cheaper, but shipping records across PCIe for every batch would eat the speedup. The question was whether the GPU could act as a cache for a database that lives on the host, without giving back the performance that made the GPU worth using.',
+    'Epic, the engine EGAD extends, plans concurrency control for a whole batch of transactions up front and then executes the batch deterministically. It has two modes. In GPU-only mode the whole database lives in device memory and everything runs on the GPU. It is very fast, but a 32\u00a0GB card caps the database at 32\u00a0GB. In CPU-only mode the database lives in CPU memory, which is bigger and cheaper, and the transactions run on the CPU. The database can outgrow the card, but it runs much slower.',
+    'EGAD aims for the best of both: the database lives in CPU memory, and the transactions still run on the GPU. The catch is that every batch’s records now have to cross PCIe before it can run. The question was whether the GPU could act as a cache for a database that lives on the host, without giving back the performance that made the GPU worth using.',
   ],
   built: [
     'A staging layer between the two memories. Before a batch runs, the stager admits the records the batch will touch into a GPU-side cache: a device free-list ring hands out slots, and an epoch-aware hot cache keeps the records that recent batches used.',

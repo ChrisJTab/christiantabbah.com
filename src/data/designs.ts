@@ -137,7 +137,7 @@ export const designs: DesignDoc[] = [
           {
             choice: 'SQLite on every machine',
             gain: 'No database server to run, and a lost database rebuilds from its neighbor with one script.',
-            cost: 'One connection per machine, behind one lock: database calls run one at a time, even with 8 threads.',
+            cost: 'Each machine’s 8 threads share one connection to its database, and only one thread can use it at a time. While one is reading or writing, every other thread that needs the database waits.',
           },
           {
             choice: 'A small cache in each server',
@@ -196,7 +196,7 @@ export const designs: DesignDoc[] = [
           },
           {
             title: 'Writes.',
-            body: 'Two inserts on two machines per link, each its own disk commit, queued behind one lock per machine.',
+            body: 'Every new link is inserted on two machines, each insert waits for its own save to disk, and on each machine only one thread can use the database at a time.',
           },
           {
             title: 'Recovery.',

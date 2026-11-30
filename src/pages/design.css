@@ -15,6 +15,13 @@
   color: var(--topic-color);
 }
 
+/* Young Serif's default figures are old-style, which turn "V1.0" into
+   something like "V1.o". Lining figures keep version numbers readable. */
+.design h1,
+.design h2 {
+  font-variant-numeric: lining-nums;
+}
+
 /* --- the diagram, on the covers' graph paper ------------------------------ */
 
 .design-figure {
@@ -140,7 +147,7 @@
   font-weight: 700;
 }
 
-/* --- side by side: version one against version two ---------------------- */
+/* --- side by side: V1.0 against V2.0 -------------------------------------- */
 
 .compare-table {
   min-width: 34rem;

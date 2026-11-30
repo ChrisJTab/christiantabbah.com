@@ -406,9 +406,15 @@
 }
 
 /* Tall windows have height to spare under the grid, so the covers widen
-   and the text takes the extra line or two that costs. From 1152px the
-   container is at full width, which keeps the text column 256px or more. */
+   and the text takes the extra line or two that costs. The gutter between
+   the columns matches the one between rows, and from 1152px the container
+   is at full width, which keeps the text column 264px or more: room for
+   the longest project name on one line. */
 @media (min-width: 1152px) and (min-height: 840px) {
+  .sel-list {
+    column-gap: var(--sp-6);
+  }
+
   .sel-row {
     grid-template-columns: 15rem minmax(0, 1fr);
   }

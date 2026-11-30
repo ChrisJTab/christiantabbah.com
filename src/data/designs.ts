@@ -79,20 +79,20 @@ export const designs: DesignDoc[] = [
     projectId: 'url-shortener',
     command: '$ git show projects/url-shortener',
     title: 'A URL shortener, built twice',
-    meta: 'Course project, team of three · v1: Java and SQLite on four lab machines · v2: Cassandra, Redis, and Docker Swarm',
+    meta: 'Course project, team of three · V1.0: Java and SQLite on four lab machines · V2.0: Cassandra, Redis, and Docker Swarm',
     intro:
-      'Two classmates and I built a bit.ly-style URL shortener twice. The first time, every piece was ours: the load balancer, the sharding, the replication, and the failover, in plain Java across four lab machines. The second time, we rebuilt it on Cassandra, Redis, and Docker Swarm to see what the real tools buy you. These are the design notes: what we chose, what each choice cost, what we measured, and what I’d change.',
+      'Two classmates and I built a bit.ly-style URL shortener twice. In V1.0, every piece was ours: the load balancer, the sharding, the replication, and the failover, in plain Java across four lab machines. In V2.0, we rebuilt it on Cassandra, Redis, and Docker Swarm to see what the real tools buy you. These are the design notes: what we chose, what each choice cost, what we measured, and what I’d change.',
     path: '~/projects/url-shortener/DESIGN.md',
-    branch: 'v1 → v2',
+    branch: 'V1.0 → V2.0',
     sections: [
       {
         kind: 'parts',
-        heading: 'Version one: every piece by hand',
-        lead: 'A short link has to turn into a redirect quickly from any of four machines, and keep working when one of them dies. Every request goes through a reverse proxy we wrote, and the rest follows from there.',
+        heading: 'V1.0: everything from scratch',
+        lead: 'A URL shortener does two jobs: it saves a long URL under a short code, and it redirects anyone who opens the short link to the long URL. V1.0 spreads the links across four lab machines and keeps answering when one of them dies. Every request goes through a reverse proxy we wrote, which picks the machine that holds the link.',
         items: [
           {
             title: 'Routing.',
-            body: 'The proxy hashes each short code onto a ring where every machine owns 100 points, so links spread evenly, and a fifth machine would only take over the links next to its own points.',
+            body: 'The proxy uses consistent hashing to spread the links evenly across the machines. Every machine owns 100 points on a hash ring, and each link goes to the machine that owns the next point after its hash. Many points per machine keep the shares even, and a fifth machine would only take over the links just before its own points, leaving the rest where they are.',
           },
           {
             title: 'Storage.',
@@ -182,7 +182,8 @@ export const designs: DesignDoc[] = [
           },
         ],
         after: [
-          'Read the first two as floors. Four clients, each waiting about 3.5 ms for a reply, can only send about 1,100 requests a second, so the test hit its own limit before the system hit its. One server on its own answered 21,000 cached lookups a second: the machines had room to spare, and the proxy is where I’d expect the real ceiling.',
+          'The read figure is a floor. Four clients, each waiting about 3.5 ms for a reply, can only send about 1,100 requests a second, so the test hit its own limit before the system hit its. One server on its own answered 21,000 cached lookups a second: the machines had room to spare, and the proxy is where I’d expect the real ceiling.',
+          'The write figure is the system’s own limit. Doubling the machines doubled it, so the machines set it, not the test: every link is saved on two of them, and each machine saves one link at a time.',
         ],
       },
       {
@@ -216,9 +217,9 @@ export const designs: DesignDoc[] = [
       },
       {
         kind: 'compare',
-        heading: 'Version two: rebuilt on Docker Swarm',
+        heading: 'V2.0: rebuilt on Docker Swarm',
         lead: 'For the next assignment we swapped our parts for off-the-shelf ones. A Flask server runs on every Swarm worker and Swarm spreads requests across them, Cassandra keeps three copies of every link, Redis caches reads on two replicas, and a writer service moves new links from Redis into Cassandra.',
-        columns: ['Version one', 'Version two'],
+        columns: ['V1.0', 'V2.0'],
         rows: [
           {
             part: 'Routing',
@@ -254,7 +255,7 @@ export const designs: DesignDoc[] = [
       },
       {
         kind: 'points',
-        heading: 'What version two taught us',
+        heading: 'What V2.0 taught us',
         items: [
           {
             title: 'Consistency has a price.',
@@ -274,7 +275,7 @@ export const designs: DesignDoc[] = [
           },
         ],
         after:
-          'We planned both versions together. In version two, my part was the first version of the HTTP server, its connections to Cassandra and Redis, and its link to the writer.',
+          'We planned both versions together. In V2.0, my part was the base HTTP server, its connections to Cassandra and Redis, and its link to the writer.',
       },
     ],
   },

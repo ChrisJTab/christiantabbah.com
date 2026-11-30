@@ -167,13 +167,15 @@ export const projects: Project[] = [
   },
   {
     id: 'url-shortener',
-    name: 'url-shortener (v1 → v2)',
+    // Non-breaking spaces: if the name ever wraps, the version tag moves
+    // down whole instead of splitting at the arrow.
+    name: 'url-shortener (V1.0\u00a0→\u00a0V2.0)',
     blurb:
-      'A bit.ly-style URL shortener we built twice. The first, plain Java on four machines with our own load balancer, sharding, and failover, handled 1,100+ reads and 200 writes a second. The second ran on Cassandra, Redis, and Docker Swarm.',
+      'A bit.ly-style URL shortener we built twice. V1.0 was plain Java on four machines, with our own load balancer, sharding, replication, and failover. V2.0 ran on Cassandra, Redis, and Docker Swarm.',
     bullets: [
-      'Version one, plain Java on lab machines: our own reverse proxy routes each short code by consistent hashing to a SQLite shard, every shard keeps a replica on another machine, and a once-a-second heartbeat moves traffic off a machine that stops answering.',
-      'Measured with JMeter on four machines: over 1,100 reads and about 200 writes a second, and going from two machines to four doubled write throughput.',
-      'For version two we rebuilt it on Docker Swarm: Flask on every worker node, Cassandra storing three copies of every link, and Redis caching reads. Killed services restart on their own, and the data survives losing a node.',
+      'V1.0, plain Java on lab machines: our own reverse proxy routes each short code by consistent hashing to a SQLite shard, every shard keeps a replica on another machine, and a once-a-second heartbeat moves traffic off a machine that stops answering.',
+      'Load-tested with JMeter: going from two machines to four doubled write throughput.',
+      'For V2.0 we rebuilt it on Docker Swarm: Flask on every worker node, Cassandra storing three copies of every link, and Redis caching reads. Killed services restart on their own, and the data survives losing a node.',
     ],
     topic: 'distributed systems',
     tech: ['Java', 'SQL', 'Docker Swarm', 'Cassandra', 'Redis', 'Python'],

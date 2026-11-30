@@ -630,7 +630,7 @@ const V1_TICKS = Array.from({ length: 12 }, (_, i) => {
   return [110 + 19 * Math.cos(a), 107 + 19 * Math.sin(a)] as const
 })
 
-/* Version one of the URL shortener: clients, the proxy with its hash ring,
+/* V1.0 of the URL shortener: clients, the proxy with its hash ring,
    and four machines, each holding its shard and a copy of the one before
    it. Machine 3 is down: its route ends in an x, and a dashed failure path
    leaves the proxy for machine 4, which holds the copy of shard 3. */

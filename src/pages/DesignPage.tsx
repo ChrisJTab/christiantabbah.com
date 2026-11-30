@@ -217,7 +217,7 @@ export function DesignPage({ slug }: { slug: string }) {
           <li>
             <a
               className="btn"
-              href={`mailto:${profile.email}?subject=${encodeURIComponent('The ' + (project?.name ?? doc.slug) + ' code')}`}
+              href={`mailto:${profile.email}?subject=${encodeURIComponent('The ' + doc.slug + ' code')}`}
             >
               Ask me for the code
             </a>

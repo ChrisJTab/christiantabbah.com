@@ -11,7 +11,7 @@ GitHub Pages at [christiantabbah.com](https://christiantabbah.com).
 | `/` | Home: the recruiter-facing landing, in four screens: a README (intro and links, with what I work with beside it), the featured research block, selected work, and contact. On laptop and desktop windows each screen fills the window, scrolling snaps one screen at a time, and an arrow at the foot of each names the next section. Phones scroll normally. |
 | `/research/` | The MSc research paper (EGAD) as a README: problem, what was built, results, hard parts, limits, status. Serves `public/EGAD-paper.pdf`. |
 | `/projects/` | Project cards that open into README panels. |
-| `/projects/url-shortener/` | Design notes for the URL shortener, as a DESIGN.md: how version one works (with a diagram), its tradeoffs as a diff, what we measured and how, where it would break, what I'd change, and the Docker Swarm rebuild. Linked from its card and its selected-work row. |
+| `/projects/url-shortener/` | Design notes for the URL shortener, as a DESIGN.md: how V1.0 works (with a diagram), its tradeoffs as a diff, what we measured and how, where it would break, what I'd change, and the Docker Swarm rebuild. Linked from its card and its selected-work row. |
 | `/timeline/` | The git-graph timeline. |
 | `/release-notes/` | Experiences versioned like software. Each release has its own page (`/release-notes/armenia/`) with a changelog panel, the story, photos, and playable CTFs. |
 | `/about/` | Intro, milestones, hobbies, and the bucket list (`/about/#todo`). `/bucket-list/` redirects here. |

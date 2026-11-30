@@ -137,7 +137,7 @@ export const designs: DesignDoc[] = [
           {
             choice: 'SQLite on every machine',
             gain: 'No database server to run, and a lost database rebuilds from its neighbor with one script.',
-            cost: 'Each machine’s 8 threads share one connection to its database, and only one thread can use it at a time. While one is reading or writing, every other thread that needs the database waits.',
+            cost: 'Each machine’s 8 threads share one connection to its database, and only one thread can use it at a time. Reading requests, checking the cache, and sending replies still run on all 8 threads at once; only the database work waits its turn.',
           },
           {
             choice: 'A small cache in each server',
@@ -158,7 +158,7 @@ export const designs: DesignDoc[] = [
           {
             setting: 'Reads, through all four machines',
             value: '1,100+ a second',
-            note: 'JMeter, 4 test clients',
+            note: 'JMeter, 4 requests at a time',
           },
           {
             setting: 'Writes, through all four machines',
@@ -173,17 +173,18 @@ export const designs: DesignDoc[] = [
           {
             setting: 'Reads, two machines → four',
             value: '970 → 1,110 a second',
-            note: 'a smaller gain, most likely the test clients’ limit',
+            note: 'a smaller gain, most likely the test’s own limit',
           },
           {
-            setting: 'One server, one cached link',
+            setting: 'One server alone, best case',
             value: '21,000 a second',
-            note: 'ApacheBench, 15 clients on the same machine',
+            note: 'no proxy, no network, the same cached link every time',
           },
         ],
         after: [
-          'The read figure is a floor. Four clients, each waiting about 3.5 ms for a reply, can only send about 1,100 requests a second, so the test hit its own limit before the system hit its. One server on its own answered 21,000 cached lookups a second: the machines had room to spare, and the proxy is where I’d expect the real ceiling.',
-          'The write figure is the system’s own limit. Doubling the machines doubled it, so the machines set it, not the test: every link is saved on two of them, and each machine saves one link at a time.',
+          'The 1,100 reads a second is a floor, not a ceiling. The test kept only 4 requests going at once, and each took about 3.5 ms, which caps out near 1,100 a second. The test ran out of requests before the system ran out of room.',
+          'The last row is a best case, not a speed the system could reach. Real requests all pass through the proxy and mostly miss the cache. What it shows is that the servers had room to spare, so the proxy would hit its limit first.',
+          'The 200 writes a second is the system’s own limit. Doubling the machines doubled it, so the machines set it, not the test: every link is saved on two of them, and each machine saves one link at a time.',
         ],
       },
       {

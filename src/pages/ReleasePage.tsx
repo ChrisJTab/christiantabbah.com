@@ -58,7 +58,23 @@ export function ReleasePage({ slug }: { slug: string }) {
         </p>
       </header>
 
-      <section className="container" aria-label="Changelog">
+      <section className="container rel-story" aria-label="The story">
+        {r.sections.map((s) => (
+          <section key={s.heading} className="rel-sec">
+            <h2>{s.heading}</h2>
+            {s.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            {s.photos && s.photos.length > 0 && (
+              <ReleasePhotos slug={r.slug} photos={s.photos} />
+            )}
+            {s.ctfs && <CtfList intro={s.ctfs.intro} items={s.ctfs.items} />}
+          </section>
+        ))}
+      </section>
+
+      {/* The story first; the changelog closes the page as its summary. */}
+      <section className="container rel-log" aria-label="Changelog">
         <article className="chlog">
           <header className="chlog-chrome mono" aria-hidden="true">
             <span className="chlog-dot d-1" />
@@ -96,20 +112,7 @@ export function ReleasePage({ slug }: { slug: string }) {
         </article>
       </section>
 
-      <section className="container rel-story" aria-label="The story">
-        {r.sections.map((s) => (
-          <section key={s.heading} className="rel-sec">
-            <h2>{s.heading}</h2>
-            {s.body.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            {s.photos && s.photos.length > 0 && (
-              <ReleasePhotos slug={r.slug} photos={s.photos} />
-            )}
-            {s.ctfs && <CtfList intro={s.ctfs.intro} items={s.ctfs.items} />}
-          </section>
-        ))}
-
+      <div className="container rel-foot">
         {r.links && r.links.length > 0 && (
           <p className="rel-links mono">
             See also:{' '}
@@ -130,7 +133,7 @@ export function ReleasePage({ slug }: { slug: string }) {
         <p className="rel-back mono">
           <a href="/release-notes/">← All release notes</a>
         </p>
-      </section>
+      </div>
     </Shell>
   )
 }

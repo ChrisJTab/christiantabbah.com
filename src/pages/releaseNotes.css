@@ -1,8 +1,8 @@
 /* ==========================================================================
    Release notes: experiences versioned like software. The index reads as a
-   CHANGELOG.md; each release page opens with its changelog panel (the
-   signature: a person’s diff, color-coded by kind) and then tells the story
-   in open prose with photos and, where there are any, playable CTFs.
+   CHANGELOG.md; each release page tells the story in open prose with
+   photos and, where there are any, playable CTFs, then closes with its
+   changelog panel (the signature: a person’s diff, color-coded by kind).
    ========================================================================== */
 
 /* --- change kinds (shared by the index preview and the panel) ------------ */
@@ -117,6 +117,11 @@
 
 /* --- the changelog panel ------------------------------------------------------ */
 
+/* It closes the page, after the story, as the summer’s summary. */
+.rel-log {
+  margin-top: var(--sp-8);
+}
+
 .chlog {
   max-width: 54rem;
   background: var(--surface);
@@ -125,7 +130,6 @@
   border-radius: var(--radius-l);
   box-shadow: var(--shadow-panel);
   overflow: hidden;
-  animation: fade-in 400ms var(--ease-out) 350ms backwards;
 }
 
 .chlog-chrome {
@@ -215,7 +219,7 @@
 /* --- the story ---------------------------------------------------------------- */
 
 .rel-story {
-  margin-top: var(--sp-8);
+  margin-top: var(--sp-2);
 }
 
 .rel-sec {

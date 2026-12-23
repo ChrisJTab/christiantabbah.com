@@ -3,7 +3,14 @@ import { profile } from '../data/profile'
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from './SocialIcons'
 import { ThemeToggle } from './ThemeToggle'
 
-export type PageId = 'home' | 'research' | 'projects' | 'releases' | 'timeline' | 'about'
+export type PageId =
+  | 'home'
+  | 'research'
+  | 'projects'
+  | 'releases'
+  | 'timeline'
+  | 'about'
+  | 'secrets'
 
 /** `short` swaps in below 900px, where six tabs share one row. */
 const LINKS: { id: PageId; href: string; label: string; short?: string }[] = [
@@ -47,6 +54,12 @@ export function Nav({ page }: { page: PageId }) {
                 </a>
               </li>
             ))}
+            {/* Invisible until someone hovers over it or tabs to it. */}
+            <li className="nav-secret">
+              <a href="/secrets/" aria-current={page === 'secrets' ? 'page' : undefined}>
+                Secrets
+              </a>
+            </li>
           </ul>
         </nav>
         <div className="nav-side">

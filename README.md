@@ -15,6 +15,7 @@ GitHub Pages at [christiantabbah.com](https://christiantabbah.com).
 | `/timeline/` | The git-graph timeline. |
 | `/release-notes/` | Experiences versioned like software. Each release has its own page (`/release-notes/armenia/`) with a changelog panel, the story, photos, and playable CTFs. |
 | `/about/` | Intro, milestones, hobbies, and the bucket list (`/about/#todo`). `/bucket-list/` redirects here. |
+| `/secrets/` | A page locked with a password, behind a nav tab that only shows on hover or keyboard focus. See [Secrets](#secrets). |
 
 ## Commands
 
@@ -90,6 +91,29 @@ entry, point the project's `writeup` (and a short `writeupLabel`) at the
 page in `src/data/projects.ts`, and copy `projects/url-shortener/` to
 `projects/<slug>/`. Vite picks the folder up by itself. Diagrams are drawn
 in `src/components/projects/Schematic.tsx` with the schematic color legend.
+
+## Secrets
+
+There is no server to check a password, so `/secrets/` is encrypted instead.
+`src/data/locked-page.json` holds the page as AES-256-GCM, under a key made from
+the password with 3 million rounds of PBKDF2-SHA-256, and the browser
+decrypts it. Neither the password nor a hash of it is in this repo. A
+Content-Security-Policy, added at build time in `vite.config.ts`, only lets
+the page run its own scripts and load files from this site.
+
+To change the page or its password, keep the original HTML outside this
+folder (everything in here is public) and run:
+
+```sh
+node scripts/lock-page.mjs ../page.html   # asks for the password
+```
+
+Then commit `src/data/locked-page.json`. The HTML has to be self-contained; the
+script lists anything that would be blocked.
+
+Anyone can download the encrypted copy and guess at it for as long as they
+like, and old copies stay in the git history, so the password is the whole
+defense. Several unrelated words beat one short one.
 
 ## Deployment
 

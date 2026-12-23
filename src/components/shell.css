@@ -36,8 +36,10 @@
 }
 
 .nav-links {
+  position: relative;
   display: flex;
   gap: var(--sp-5);
+  width: fit-content;
   list-style: none;
   padding: 0;
 }
@@ -59,7 +61,45 @@
   box-shadow: inset 0 -2px 0 var(--primary);
 }
 
+/* The hidden tab sits in the empty space after the last one, out of the
+   flow, so the nav is laid out as if it weren't there. */
+.nav-secret {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: var(--sp-5);
+}
+
+.nav-secret a {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-out);
+}
+
+.nav-secret a:hover,
+.nav-secret a:focus-visible {
+  opacity: 1;
+}
+
+/* Where the bar only just fits on one row, the space before the icons is
+   narrower than the tab. The icons stay on top of it until it shows. */
+@media (min-width: 1024px) and (max-width: 1100px) {
+  .nav-secret {
+    margin-left: var(--sp-3);
+  }
+
+  .nav-secret a:hover,
+  .nav-secret a:focus-visible {
+    position: relative;
+    z-index: 2;
+    background: var(--bg);
+    box-shadow: 0 0 0 0.3rem var(--bg);
+    border-radius: var(--radius-s);
+  }
+}
+
 .nav-side {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: var(--sp-2);
@@ -137,6 +177,10 @@
     font-size: 0.875rem;
   }
 
+  .nav-secret {
+    margin-left: var(--sp-3);
+  }
+
   .nav-long {
     display: none;
   }
@@ -154,12 +198,18 @@
   }
 }
 
-/* Phones: six tabs become a tidy two-row grid instead of a ragged wrap. */
+/* Phones: six tabs become a tidy two-row grid instead of a ragged wrap.
+   The hidden one keeps to the end of the second row, clear of About. */
 @media (max-width: 480px) {
   .nav-links {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 var(--sp-3);
+    width: auto;
+  }
+
+  .nav-secret {
+    inset: auto 0 0 auto;
   }
 }
 

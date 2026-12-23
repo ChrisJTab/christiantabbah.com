@@ -5,7 +5,15 @@ import { Footer } from './Footer'
 import { Nav, type PageId } from './Nav'
 import './shell.css'
 
-export function Shell({ page, children }: { page: PageId; children: ReactNode }) {
+export function Shell({
+  page,
+  footer = true,
+  children,
+}: {
+  page: PageId
+  footer?: boolean
+  children: ReactNode
+}) {
   useEffect(() => {
     syncThemeColor()
     const primary = getComputedStyle(document.documentElement)
@@ -32,7 +40,7 @@ export function Shell({ page, children }: { page: PageId; children: ReactNode })
       </a>
       <Nav page={page} />
       <main id="main">{children}</main>
-      <Footer />
+      {footer && <Footer />}
     </>
   )
 }
